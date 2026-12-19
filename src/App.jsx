@@ -1,9 +1,15 @@
-import React from 'react'
+import React from "react";
+import { RouterProvider, ScrollRestoration } from "react-router";
+import routes from "./routes";
 
 function App() {
   return (
-    <div>App</div>
-  )
+    <div>
+      <RouterProvider router={routes}>
+        <ScrollRestoration />
+      </RouterProvider>
+    </div>
+  );
 }
 
-export default App
+export default App;
