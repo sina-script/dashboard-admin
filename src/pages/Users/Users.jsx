@@ -1,8 +1,11 @@
 import React from 'react'
+import Header from "../../components/commons/Header/Header";
 
 function Users() {
   return (
-    <div>Users</div>
+    <>
+    <Header title="Users" buttonValue=""/>
+    </>
   )
 }
 

@@ -1,8 +1,10 @@
 import React from 'react'
+import Header from "../../components/commons/Header/Header";
 
 function Tickets() {
   return (
-    <div>Tickets</div>
+    <>
+    <Header title="Tickets" buttonValue=""/></>
   )
 }
 

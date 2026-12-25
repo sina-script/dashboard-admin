@@ -22,15 +22,18 @@ function SideBar() {
       <nav className={styles.navMenu}>
         <span className={styles.navCategory}>MAIN MENU</span>
 
-        {menus.map((menu) => {
-          return (
-            <NavLink key={menu.id} to={menu.route} className={styles.navLink}>
-              {menu.icon}
-              <span className={styles.navText}>{menu.title}</span>
-            </NavLink>
-          );
-        })}
-
+        {menus.map((menu) => (
+          <NavLink
+            key={menu.id}
+            to={menu.route}
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+            }
+          >
+            <span className={styles.navIcon}>{menu.icon}</span>
+            <span className={styles.navText}>{menu.title}</span>
+          </NavLink>
+        ))}
       </nav>
     </aside>
   );

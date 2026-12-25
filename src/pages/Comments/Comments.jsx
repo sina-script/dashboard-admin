@@ -1,8 +1,11 @@
 import React from 'react'
+import Header from "../../components/commons/Header/Header"
 
 function Comments() {
   return (
-    <div>Comments</div>
+    <>
+      <Header title="Comments" buttonValue=""/>
+    </>
   )
 }
 

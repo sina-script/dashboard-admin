@@ -32,7 +32,7 @@ export default [
   {
     id: 5,
     route:"comments",
-    title: "Dashboard",
+    title: "Comments",
     icon: <FaRegComment />,
   },
 ];
