@@ -1,49 +1,298 @@
+
+
+.productsTableWrapper {
+  width: 100%;
+  margin-top: 28px;
+}
+
+
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 107, 0, 0.55) transparent;
+}
+
+.tableScroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tableScroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 10px;
+}
+
+.tableScroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 0, 0.55);
+  border-radius: 10px;
+}
+
+.tableScroll::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+
+
 .showAllBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+
   height: 38px;
   padding: 0 16px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.3px;
 
   color: rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
 
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
-  user-select: none;
-  white-space: nowrap;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
-
-
-.btnIcon {
-  font-size: 0.85rem;
-  color: rgba(0, 230, 118, 0.8); 
-  transition: transform 0.25s ease, color 0.25s ease;
-  flex-shrink: 0;
-}
-
 
 .showAllBtn:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 230, 118, 0.35);
-  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.4);
-  transform: translateY(-1px);
+  background: rgba(255, 107, 0, 0.12);
+  border-color: rgba(255, 107, 0, 0.5);
+  box-shadow:
+    0 0 10px rgba(255, 107, 0, 0.18),
+    0 0 22px rgba(255, 107, 0, 0.1);
+
+  transform: translateX(-3px);
+}
+
+.btnIcon {
+  color: #00e676;
+  font-size: 14px;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .showAllBtn:hover .btnIcon {
-  color: #00e676;
-  transform: translateX(4px); 
+  color: #69ffab;
+  transform: translateX(-4px);
 }
 
-.showAllBtn:active {
-  transform: translateY(0);
+
+
+.idBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 28px;
+
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+
+
+.productTitle {
+  display: block;
+  max-width: 100%;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  transition: color 0.25s ease;
+}
+
+
+
+.productPrice {
+  display: inline-flex;
+  align-items: center;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1;
+
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 84px;
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+
+.statusPublic {
+  color: #00e676;
+  background: rgba(0, 230, 118, 0.09);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+
+.statusPublic .statusDot {
+  background: #00e676;
+  box-shadow:
+    0 0 5px #00e676,
+    0 0 10px rgba(0, 230, 118, 0.7);
+}
+
+
+.statusPrivate {
+  color: #aab4c3;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.statusPrivate .statusDot {
+  background: #94a3b8;
+  box-shadow: 0 0 5px rgba(148, 163, 184, 0.6);
+}
+
+
+
+.imagePlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+
+  color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.02)
+  );
+
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.imagePlaceholder:hover {
+  background: rgba(255, 107, 0, 0.08);
+  border-color: rgba(255, 107, 0, 0.5);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.productImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ 
+
+@media screen and (max-width: 768px) {
+  .productsTableWrapper {
+    margin-top: 22px;
+  }
+
+  .showAllBtn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .productPrice {
+    font-size: 13px;
+  }
+
+  .productTitle {
+    font-size: 13px;
+  }
+
+  .statusBadge {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .showAllBtn {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+  }
+
+  .btnIcon {
+    font-size: 12px;
+  }
+
+  .idBadge {
+    width: 30px;
+    height: 26px;
+  }
+
+  .imagePlaceholder {
+    width: 36px;
+    height: 36px;
+  }
 }

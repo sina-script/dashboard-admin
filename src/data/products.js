@@ -5,7 +5,6 @@ const products = [
     price: 3499,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 2,
@@ -13,7 +12,6 @@ const products = [
     price: 1199,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 3,
@@ -21,7 +19,6 @@ const products = [
     price: 2199,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 4,
@@ -29,7 +26,6 @@ const products = [
     price: 1299,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 5,
@@ -37,7 +33,6 @@ const products = [
     price: 2299,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 6,
@@ -45,7 +40,6 @@ const products = [
     price: 1099,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 7,
@@ -53,7 +47,6 @@ const products = [
     price: 2499,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 8,
@@ -61,7 +54,6 @@ const products = [
     price: 1199,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 9,
@@ -69,7 +61,6 @@ const products = [
     price: 1299,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 10,
@@ -77,7 +68,6 @@ const products = [
     price: 1899,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 11,
@@ -85,7 +75,6 @@ const products = [
     price: 2999,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 12,
@@ -93,7 +82,6 @@ const products = [
     price: 999,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 13,
@@ -101,7 +89,6 @@ const products = [
     price: 1749,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 14,
@@ -109,7 +96,6 @@ const products = [
     price: 1399,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 15,
@@ -117,7 +103,6 @@ const products = [
     price: 1449,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 16,
@@ -125,7 +110,6 @@ const products = [
     price: 999,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 17,
@@ -133,7 +117,6 @@ const products = [
     price: 1699,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 18,
@@ -141,7 +124,6 @@ const products = [
     price: 799,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 19,
@@ -149,7 +131,6 @@ const products = [
     price: 1999,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 20,
@@ -157,7 +138,6 @@ const products = [
     price: 1099,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 21,
@@ -165,7 +145,6 @@ const products = [
     price: 1199,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 22,
@@ -173,7 +152,6 @@ const products = [
     price: 799,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 23,
@@ -181,7 +159,6 @@ const products = [
     price: 1399,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 24,
@@ -189,7 +166,6 @@ const products = [
     price: 1199,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 25,
@@ -197,7 +173,6 @@ const products = [
     price: 1599,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 26,
@@ -205,7 +180,6 @@ const products = [
     price: 799,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 27,
@@ -213,7 +187,6 @@ const products = [
     price: 1099,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 28,
@@ -221,7 +194,6 @@ const products = [
     price: 699,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
   {
     id: 29,
@@ -229,7 +201,6 @@ const products = [
     price: 999,
     image: "",
     publicationStatus: "public",
-    action: "",
   },
   {
     id: 30,
@@ -237,7 +208,6 @@ const products = [
     price: 499,
     image: "",
     publicationStatus: "private",
-    action: "",
   },
 ];
 
@@ -246,9 +216,7 @@ const productsTitle = [
   "Title",
   "Price",
   "Publication Status",
-  "Action",
   "Image",
 ];
 
 export { products, productsTitle };
-
