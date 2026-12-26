@@ -1,0 +1,75 @@
+.filterBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 18px;
+  background: rgba(14, 18, 24, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid #ff6b00;
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.35),
+              inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+
+.filterText {
+  color: #ff8522;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 8px rgba(255, 107, 0, 0.6);
+  transition: all 0.25s ease;
+}
+
+
+.divider {
+  width: 1.5px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 1px;
+}
+
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00e676;
+  filter: drop-shadow(0 0 6px rgba(0, 230, 118, 0.7));
+  transition: all 0.25s ease;
+}
+
+
+.filterBtn:hover {
+  background: rgba(20, 26, 35, 0.95);
+  border-color: #ff8522;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.55),
+              0 0 35px rgba(255, 107, 0, 0.25),
+              inset 0 1px 3px rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.filterBtn:hover .filterText {
+  color: #ffa154;
+  text-shadow: 0 0 12px rgba(255, 107, 0, 0.9);
+}
+
+.filterBtn:hover .iconWrapper {
+  color: #3df397;
+  filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.95));
+  transform: scale(1.08);
+}
+
+
+.filterBtn:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.4);
+}
