@@ -1,0 +1,107 @@
+.topbar {
+  height: 76px;
+  background: rgba(18, 22, 28, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.profileSection {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatarRing {
+  padding: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b00, #30363d);
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: block;
+  object-fit: cover;
+  border: 2px solid #0d1117;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+}
+
+.userName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+
+.userRole {
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #161b22;
+  border: 1px solid #2d333b;
+  border-radius: 12px;
+  padding: 8px 16px;
+  width: 340px;
+  transition: all 0.25s ease;
+}
+
+.searchBox:hover {
+  border-color: #ff6b00;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.18);
+}
+
+.searchIcon {
+  width: 17px;
+  height: 17px;
+  stroke: #8b949e;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f0f6fc;
+  font-size: 0.88rem;
+  width: 100%;
+}
+
+.searchInput::placeholder {
+  color: #6e7681;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    padding: 0 16px;
+    height: 64px;
+  }
+  .searchBox {
+    width: 190px;
+  }
+  .userRole {
+    display: none;
+  }
+}

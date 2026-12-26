@@ -1,0 +1,114 @@
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  background: rgba(18, 22, 28, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  margin-bottom: 24px;
+  transition: border-color 0.3s ease;
+}
+
+.header:hover {
+  border-color: rgba(255, 107, 0, 0.2);
+}
+
+
+.title {
+  position: relative;
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 22px;
+  background: linear-gradient(180deg, #ff6b00 0%, #ff9e00 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.6);
+}
+
+
+.actionBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff6b00 0%, #e05300 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(255, 107, 0, 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.actionBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.actionBtn:hover {
+  background: linear-gradient(135deg, #ff7b1a 0%, #ff5e00 100%);
+  box-shadow: 0 6px 24px rgba(255, 107, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.actionBtn:hover::after {
+  left: 140%;
+}
+
+.actionBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(255, 107, 0, 0.3);
+}
+
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 18px;
+  }
+
+  .title {
+    font-size: 1.18rem;
+  }
+
+  .actionBtn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
