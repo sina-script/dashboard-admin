@@ -8,9 +8,11 @@ import {
   ResponsiveContainer,
   Cell,
   LabelList,
+  Tooltip,
 } from "recharts";
 import styles from "./Charts.module.css";
 import { generateChartsData } from "../../../utils/dashboard_data";
+import ChartsTooltip from "./components/ChartsTooltip/ChartsTooltip";
 
 const chartData = generateChartsData(42, 18, 34, 26);
 
@@ -59,7 +61,6 @@ function Charts() {
               dy={12}
             />
 
-
             <YAxis
               axisLine={false}
               tickLine={false}
@@ -67,6 +68,36 @@ function Charts() {
               ticks={[0, 10, 20, 30, 40, 50]}
               tick={{ fill: "#7a8494", fontSize: 12, fontWeight: 500 }}
               dx={-5}
+            />
+
+            <Tooltip
+              cursor={{ fill: "rgba(255, 255, 255, 0.04)" }}
+              wrapperStyle={{
+                backgroundColor: "transparent",
+                border: "none",
+                boxShadow: "none",
+                padding: 0,
+                outline: "none",
+              }}
+              contentStyle={{
+                backgroundColor: "transparent",
+                border: "none",
+                boxShadow: "none",
+                padding: 0,
+              }}
+              itemStyle={{
+                padding: 0,
+                margin: 0,
+              }}
+              content={({ payload }) => {
+                if (!payload || !payload.length) return null;
+                return (
+                  <ChartsTooltip
+                    name={payload[0].payload.name}
+                    value={payload[0].payload.value}
+                  />
+                );
+              }}
             />
 
             <Bar dataKey="value" maxBarSize={68} radius={[8, 8, 2, 2]}>

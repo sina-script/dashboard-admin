@@ -7,7 +7,7 @@ import Charts from "../../components/commons/Charts/Charts"
 function Dashboard() {
   return (
     <>
-      <Header title="Dashbord" buttonValue="Insert User" path="up" />
+      <Header title="Dashbord" buttonValue="Insert User" path="users" />
       <Summaries/>
       <Charts/>
 

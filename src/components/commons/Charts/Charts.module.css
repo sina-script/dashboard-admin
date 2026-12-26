@@ -1,14 +1,13 @@
-/* ========================================================
-   Luxurious Glass Panel with Amber & Emerald Accents
-======================================================== */
+
 .chartPanel {
   position: relative;
   width: 100%;
   box-sizing: border-box;
+  margin-top: 28px; 
   padding: 30px 24px 24px 24px;
   border-radius: 26px;
   
-  /* شیشه دارک دودی عمیق */
+
   background: linear-gradient(
     135deg,
     rgba(16, 20, 26, 0.9) 0%,
@@ -16,8 +15,7 @@
   );
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  
-  /* قاب شیشه‌ای با انعکاس ملایم */
+
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 
     0 30px 60px -12px rgba(0, 0, 0, 0.85),
@@ -28,7 +26,6 @@
   user-select: none;
 }
 
-/* هاله نور پس‌زمینه تیره */
 .chartPanel::before {
   content: "";
   position: absolute;
@@ -46,9 +43,7 @@
   pointer-events: none;
 }
 
-/* ========================================================
-   Modern Geometric Corner Details
-======================================================== */
+
 .cornerAccent {
   position: absolute;
   top: 16px;
@@ -86,7 +81,6 @@
 }
 
 
-/* خط کات هندسی گوشه پایین */
 .bottomCornerTrim {
   position: absolute;
   bottom: 0;
@@ -98,9 +92,7 @@
   box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
 }
 
-/* ========================================================
-   Chart Area & Neon Glowing Bars
-======================================================== */
+
 .chartWrapper {
   width: 100%;
   position: relative;
@@ -112,7 +104,7 @@
   cursor: pointer;
 }
 
-/* استایل درخشش نئونی ستون‌های امبر */
+
 .amberGlow {
   filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.65));
 }
@@ -121,7 +113,7 @@
   filter: drop-shadow(0 0 18px rgba(255, 107, 0, 0.95));
 }
 
-/* استایل درخشش نئونی ستون‌های سبز زمردی مدرن */
+
 .emeraldGlow {
   filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.65));
 }
@@ -130,11 +122,10 @@
   filter: drop-shadow(0 0 18px rgba(0, 230, 118, 0.95));
 }
 
-/* ========================================================
-   Responsive Breakpoints
-======================================================== */
+
 @media (max-width: 768px) {
   .chartPanel {
+    margin-top: 20px;
     padding: 24px 14px 16px 14px;
     border-radius: 18px;
   }
