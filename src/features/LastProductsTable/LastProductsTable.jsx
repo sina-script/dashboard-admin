@@ -2,33 +2,34 @@ import React from "react";
 import Table from "../../components/commons/Table/Table";
 import { Link } from "react-router-dom";
 import styles from "./LastProductsTable.module.css";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { productsTitle } from "../../data/products";
+import TableHead from "../../components/commons/Table/components/TableHead/TableHead";
+import TableHeadCol from "../../components/commons/Table/components/TableHead/components/TableHeadCol/TableHeadCol";
 
 function LastProductsTable() {
   const LastProductsBtn = () => {
     return (
       <Link to="/products" className={styles.showAllBtn}>
         <span>Show All Products</span>
-        <svg
-          className={styles.btnIcon}
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
+        <FaArrowRightLong className={styles.btnIcon} />
       </Link>
     );
   };
 
   return (
     <div>
-      <Table title="Last Products" button={LastProductsBtn} />
+      <Table title="Last Products" button={LastProductsBtn}>
+        <TableHead>
+          {productsTitle.map((productTitle) => {
+            return (
+              <TableHeadCol key={productTitle}>{productTitle}</TableHeadCol>
+            );
+          })}
+        </TableHead>
+        {/* 
+        <TableBody></TableBody> */}
+      </Table>
     </div>
   );
 }

@@ -1,0 +1,10 @@
+.tableHead {
+  display: grid;
+  grid-template-columns: 80px 2.2fr 1.2fr 1.6fr 1.2fr 100px;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(0, 0, 0, 0.15); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  min-width: 800px;
+  user-select: none;
+}

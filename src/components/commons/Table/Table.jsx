@@ -1,12 +1,17 @@
 import React from "react";
 import TableHeader from "./components/TableHeader/TableHeader";
+import styles from "./Table.module.css";
 
-function Table({ title, button = null }) {
+function Table({ title, button = null, children }) {
   return (
-    <div>
-      <TableHeader title={title} button={button} />
+    <div className={styles.tableContainer}>
+      <div className={styles.tableCard}>
+        <div className={styles.glowLine}></div>
 
-      {/* <TableBody /> */}
+        <TableHeader title={title} button={button} />
+
+        <div className={styles.tableContent}>{children}</div>
+      </div>
     </div>
   );
 }
