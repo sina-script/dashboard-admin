@@ -10,6 +10,7 @@ function RemoveProductBtn({ handler, product }) {
       <Modal
         IconButton={<LuTrash2 className={styles.icon} />}
         handler={handler}
+        titleButton="Remove"
       >        <div className={styles.warningWrapper}>
           <div className={styles.warningGlow}>
             <FiAlertTriangle className={styles.warningIcon} />

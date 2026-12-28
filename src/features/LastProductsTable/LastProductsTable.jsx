@@ -33,26 +33,36 @@ function LastProductsTable() {
     setMainProducts(newMainProducts);
   };
 
+  const changePublication = (productId) => {
+    const newMainProducts = mainProducts.map((product) => {
+      if (product.id == productId)
+        return {
+          ...product,
+          publicationStatus:
+            product.publicationStatus == "public" ? "private" : "public",
+        };
+        return product;
+    });
+
+    setMainProducts(newMainProducts);
+  };
+
   return (
     <div className={styles.productsTableWrapper}>
       <Table title="Last Products" button={LastProductsBtn}>
         <div className={styles.tableScroll}>
-
           <TableHead>
             {productsTitle.map((title) => (
               <TableHeadCol key={title}>{title}</TableHeadCol>
             ))}
           </TableHead>
 
-
           <TableBody>
             {mainProducts.slice(0, 10).map((product) => (
               <TableRow key={product.id}>
-
                 <TableBodyCol>
                   <span className={styles.idBadge}>{product.id}</span>
                 </TableBodyCol>
-
 
                 <TableBodyCol>
                   <span className={styles.productTitle} title={product.title}>
@@ -66,7 +76,6 @@ function LastProductsTable() {
                   </span>
                 </TableBodyCol>
 
-
                 <TableBodyCol>
                   <span
                     className={`${styles.statusBadge} ${
@@ -78,7 +87,6 @@ function LastProductsTable() {
                     {product.publicationStatus}
                   </span>
                 </TableBodyCol>
-
 
                 <TableBodyCol>
                   <div className={styles.imagePlaceholder}>
@@ -95,11 +103,16 @@ function LastProductsTable() {
                   </div>
                 </TableBodyCol>
 
-
                 <TableBodyCol>
                   <div className={styles.editActionWrapper}>
-                    <RemoveProductBtn handler={()=>removeProduct(product.id)} product={product}/>
-                    <ChangePublicationBtn />
+                    <RemoveProductBtn
+                      handler={() => removeProduct(product.id)}
+                      product={product}
+                    />
+                    <ChangePublicationBtn
+                      handler={() => changePublication(product.id)}
+                      product={product}
+                    />
                   </div>
                 </TableBodyCol>
               </TableRow>

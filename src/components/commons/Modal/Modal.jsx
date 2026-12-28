@@ -4,7 +4,7 @@ import { IoClose } from "react-icons/io5";
 import styles from "./Modal.module.css";
 import ModalFooter from "./components/Modalfooter/ModalFooter";
 
-function Modal({ IconButton, children ,handler}) {
+function Modal({ IconButton, children ,handler,titleButton}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => setIsModalOpen(true);
@@ -32,7 +32,7 @@ function Modal({ IconButton, children ,handler}) {
               </button>
 
               <div className={styles.body}>{children}</div>
-              <ModalFooter closeModal={closeModal} removeProduct={handler}/>
+              <ModalFooter closeModal={closeModal} handler={handler} titleButton={titleButton}/>
             </div>
           </div>,
           document.body
