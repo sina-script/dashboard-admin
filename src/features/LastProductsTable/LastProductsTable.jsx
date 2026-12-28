@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { FiEdit3 } from "react-icons/fi";
 import styles from "./LastProductsTable.module.css";
 import { products, productsTitle } from "../../data/products";
 
@@ -11,7 +12,12 @@ import TableBody from "../../components/commons/Table/components/TableBody/Table
 import TableRow from "../../components/commons/Table/components/TableBody/components/TableRow/TableRow";
 import TableBodyCol from "../../components/commons/Table/components/TableBody/components/TableBodyCol/TableBodyCol";
 
+import RemoveProductBtn from "../../components/commons/Modal/components/RemoveProductBtn/RemoveProductBtn";
+import ChangePublicationBtn from "../../components/commons/Modal/components/ChangePublicationBtn/ChangePublicationBtn";
+
 function LastProductsTable() {
+  const [mainProducts, setMainProducts] = useState([...products]);
+
   const LastProductsBtn = () => (
     <Link to="/products" className={styles.showAllBtn}>
       <span>Show All Products</span>
@@ -19,41 +25,48 @@ function LastProductsTable() {
     </Link>
   );
 
+  const removeProduct = (productId) => {
+    const newMainProducts = mainProducts.filter((product) => {
+      return product.id != productId;
+    });
+
+    setMainProducts(newMainProducts);
+  };
+
   return (
     <div className={styles.productsTableWrapper}>
       <Table title="Last Products" button={LastProductsBtn}>
         <div className={styles.tableScroll}>
-          {/* Header Row */}
+
           <TableHead>
             {productsTitle.map((title) => (
               <TableHeadCol key={title}>{title}</TableHeadCol>
             ))}
           </TableHead>
 
-          {/* Body Rows */}
+
           <TableBody>
-            {products.slice(0, 10).map((product) => (
+            {mainProducts.slice(0, 10).map((product) => (
               <TableRow key={product.id}>
-                {/* 1. ID */}
+
                 <TableBodyCol>
                   <span className={styles.idBadge}>{product.id}</span>
                 </TableBodyCol>
 
-                {/* 2. Title */}
+
                 <TableBodyCol>
                   <span className={styles.productTitle} title={product.title}>
                     {product.title}
                   </span>
                 </TableBodyCol>
 
-                {/* 3. Price */}
                 <TableBodyCol>
                   <span className={styles.productPrice}>
                     ${product.price.toLocaleString()}
                   </span>
                 </TableBodyCol>
 
-                {/* 4. Publication Status */}
+
                 <TableBodyCol>
                   <span
                     className={`${styles.statusBadge} ${
@@ -66,7 +79,7 @@ function LastProductsTable() {
                   </span>
                 </TableBodyCol>
 
-                {/* 5. Image */}
+
                 <TableBodyCol>
                   <div className={styles.imagePlaceholder}>
                     {product.image ? (
@@ -79,6 +92,14 @@ function LastProductsTable() {
                     ) : (
                       <span>IMG</span>
                     )}
+                  </div>
+                </TableBodyCol>
+
+
+                <TableBodyCol>
+                  <div className={styles.editActionWrapper}>
+                    <RemoveProductBtn handler={()=>removeProduct(product.id)} product={product}/>
+                    <ChangePublicationBtn />
                   </div>
                 </TableBodyCol>
               </TableRow>

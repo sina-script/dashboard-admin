@@ -1,33 +1,6 @@
-/* =========================================
-   Table Body - Stack Container
-========================================= */
-
 .tableBody {
   display: flex;
   flex-direction: column;
-
+  margin-top: 28px;
   width: 100%;
-  min-width: 820px;
-
-  background: transparent;
-  box-sizing: border-box;
-}
-
-/* =========================================
-   Mobile & Small Tablet
-========================================= */
-@media screen and (max-width: 768px) {
-  .tableBody {
-    min-width: 720px;
-  }
-}
-
-/* =========================================
-   Large Desktops & 4K Displays
-========================================= */
-@media screen and (min-width: 1920px) {
-  .tableBody {
-    /* حفظ عرض کامل و بدون پرش فضا */
-    min-width: 100%;
-  }
 }

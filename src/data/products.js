@@ -217,6 +217,7 @@ const productsTitle = [
   "Price",
   "Publication Status",
   "Image",
+  "Edit",
 ];
 
 export { products, productsTitle };

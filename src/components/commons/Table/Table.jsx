@@ -7,9 +7,7 @@ function Table({ title, button = null, children }) {
     <div className={styles.tableContainer}>
       <div className={styles.tableCard}>
         <div className={styles.glowLine}></div>
-
         <TableHeader title={title} button={button} />
-
         <div className={styles.tableContent}>{children}</div>
       </div>
     </div>

@@ -1,80 +1,27 @@
 .tableRow {
-  position: relative;
   display: grid;
-  grid-template-columns: 80px 2.2fr 1.2fr 1.6fr 1.2fr;
+  grid-template-columns: 70px 2.2fr 1.1fr 1.3fr 90px 110px;
   align-items: center;
-
-  width: 100%;
+  gap: 16px;
+  padding: 14px 20px;
+  background: rgba(15, 15, 20, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin-bottom: 10px;
   min-width: 820px;
-  min-height: 68px;
-
-  padding: 10px 24px;
   box-sizing: border-box;
-
-  background: rgba(255, 255, 255, 0.012);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-  transition:
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-/* خط نئونی امبر هنگام هاور در سمت چپ */
-.tableRow::before {
-  content: "";
-  position: absolute;
-  top: 18%;
-  left: 0;
-
-  width: 3px;
-  height: 64%;
-
-  background: #ff6b00;
-  border-radius: 0 8px 8px 0;
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.7);
-
-  opacity: 0;
-  transform: scaleY(0.4);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: all 0.25s ease;
 }
 
 .tableRow:hover {
-  background: rgba(255, 255, 255, 0.035);
-}
-
-.tableRow:hover::before {
-  opacity: 1;
-  transform: scaleY(1);
+  background: rgba(255, 107, 0, 0.05);
+  border-color: rgba(255, 107, 0, 0.28);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 107, 0, 0.1);
+  transform: translateY(-1px);
 }
 
 .tableRow:last-child {
-  border-bottom: none;
-}
-
-/* Responsive TableRow */
-@media screen and (max-width: 768px) {
-  .tableRow {
-    min-width: 720px;
-    grid-template-columns: 65px 2fr 1.1fr 1.4fr 1fr;
-    min-height: 58px;
-    padding: 8px 16px;
-  }
-}
-
-@media screen and (min-width: 1920px) {
-  .tableRow {
-    min-height: 80px;
-    padding: 14px 32px;
-    grid-template-columns: 100px 2.4fr 1.3fr 1.7fr 1.2fr;
-  }
-}
-
-@media screen and (min-width: 2560px) {
-  .tableRow {
-    min-height: 96px;
-    padding: 18px 40px;
-    grid-template-columns: 130px 2.6fr 1.4fr 1.8fr 1.2fr;
-  }
+  margin-bottom: 0;
 }
