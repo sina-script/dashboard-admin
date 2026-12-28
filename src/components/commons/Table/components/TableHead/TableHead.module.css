@@ -1,18 +1,54 @@
+/* =========================================
+   Table Head - Unified Grid Header
+========================================= */
+
 .tableHead {
   display: grid;
-
+  /* ۵ ستون هماهنگ با بدنه: ID, Title, Price, Status, Image */
   grid-template-columns: 80px 2.2fr 1.2fr 1.6fr 1.2fr;
-
   align-items: center;
 
   width: 100%;
-  min-width: 850px;
-  min-height: 58px;
+  min-width: 820px;
+  min-height: 56px;
 
   padding: 12px 24px;
+  box-sizing: border-box;
 
   background: rgba(255, 255, 255, 0.025);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
-  box-sizing: border-box;
+  user-select: none;
+}
+
+/* =========================================
+   Mobile & Small Tablet (اسکرول روان و حفظ گرید)
+========================================= */
+@media screen and (max-width: 768px) {
+  .tableHead {
+    min-width: 720px;
+    grid-template-columns: 65px 2fr 1.1fr 1.4fr 1fr;
+    min-height: 48px;
+    padding: 10px 16px;
+  }
+}
+
+/* =========================================
+   Large Desktops & 2K / 4K TVs
+========================================= */
+@media screen and (min-width: 1920px) {
+  .tableHead {
+    min-height: 66px;
+    padding: 16px 32px;
+    grid-template-columns: 100px 2.4fr 1.3fr 1.7fr 1.2fr;
+    border-bottom-width: 1.5px;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .tableHead {
+    min-height: 78px;
+    padding: 20px 40px;
+    grid-template-columns: 130px 2.6fr 1.4fr 1.8fr 1.2fr;
+  }
 }
