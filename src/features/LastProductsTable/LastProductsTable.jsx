@@ -41,7 +41,7 @@ function LastProductsTable() {
           publicationStatus:
             product.publicationStatus == "public" ? "private" : "public",
         };
-        return product;
+      return product;
     });
 
     setMainProducts(newMainProducts);
@@ -49,7 +49,15 @@ function LastProductsTable() {
 
   return (
     <div className={styles.productsTableWrapper}>
-      <Table title="Last Products" button={LastProductsBtn}>
+      <Table
+        title="Last Products"
+        button={LastProductsBtn}
+        pagination={{
+          items: products,
+          setItems: setMainProducts,
+          itemPerPage: 10,
+        }}
+      >
         <div className={styles.tableScroll}>
           <TableHead>
             {productsTitle.map((title) => (

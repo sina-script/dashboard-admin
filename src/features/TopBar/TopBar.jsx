@@ -8,7 +8,7 @@ function TopBar() {
       <div className={styles.profileSection}>
         <div className={styles.avatarRing}>
           <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+            src=""
             alt="Profile Avatar"
             className={styles.avatar}
           />
