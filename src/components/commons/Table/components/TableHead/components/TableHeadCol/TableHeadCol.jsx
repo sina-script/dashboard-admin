@@ -1,8 +1,12 @@
 import React from "react";
 import styles from "./TableHeadCol.module.css";
 
-function TableHeadCol({ children }) {
-  return <div className={styles.headCol}>{children}</div>;
+function TableHeadCol({ children, align = "start" }) {
+  return (
+    <div className={`${styles.headCol} ${align === "center" ? styles.center : ""}`}>
+      {children}
+    </div>
+  );
 }
 
 export default TableHeadCol;

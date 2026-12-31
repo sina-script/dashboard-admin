@@ -1,14 +1,45 @@
+.tableScrollWrapper {
+  width: 100%;
+  overflow-x: var(--table-head-overflow, auto);
+  padding-bottom: 4px;
+}
+
+.tableScrollWrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tableScrollWrapper::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tableScrollWrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 0, 0.3);
+  border-radius: 4px;
+}
+
 .tableHead {
   display: grid;
-  grid-template-columns: 70px 2.2fr 1.1fr 1.3fr 90px 110px;
+  grid-template-columns: var(--table-columns, none);
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  background: rgba(18, 18, 24, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 107, 0, 0.18);
-  border-radius: 12px;
-  min-width: 820px;
+  min-width: var(--table-min-width, 760px);
   box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    rgba(25, 28, 38, 0.75) 0%,
+    rgba(15, 17, 23, 0.85) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom-color: rgba(255, 107, 0, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.autoColumns {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(100px, 1fr);
 }

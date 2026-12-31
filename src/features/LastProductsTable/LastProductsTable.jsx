@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { FiEdit3 } from "react-icons/fi";
 import styles from "./LastProductsTable.module.css";
 import { products, productsTitle } from "../../data/products";
 
@@ -21,7 +20,7 @@ function LastProductsTable() {
   const LastProductsBtn = () => (
     <Link to="/products" className={styles.showAllBtn}>
       <span>Show All Products</span>
-      <FaArrowRightLong className={styles.btnIcon} />
+      <FaArrowRightLong className={styles.btnIcon} aria-hidden="true" />
     </Link>
   );
 
@@ -47,85 +46,101 @@ function LastProductsTable() {
     setMainProducts(newMainProducts);
   };
 
+
+  const getColAlign = (title) => {
+    const lower = title.toLowerCase();
+    if (lower.includes("title") || lower.includes("name")) return "start";
+    return "center";
+  };
+
   return (
     <div className={styles.productsTableWrapper}>
-      <Table
-        title="Last Products"
-        button={LastProductsBtn}
-        pagination={{
-          items: products,
-          setItems: setMainProducts,
-          itemPerPage: 10,
-        }}
-      >
-        <div className={styles.tableScroll}>
-          <TableHead>
-            {productsTitle.map((title) => (
-              <TableHeadCol key={title}>{title}</TableHeadCol>
-            ))}
-          </TableHead>
+      <Table title="Last Products" button={LastProductsBtn}>
+        <div className={styles.tableScroll} dir="ltr">
+          <div className={styles.tableGrid}>
+            <TableHead>
+              {productsTitle.map((title) => (
+                <TableHeadCol key={title} align={getColAlign(title)}>
+                  {title}
+                </TableHeadCol>
+              ))}
+            </TableHead>
 
-          <TableBody>
-            {mainProducts.slice(0, 10).map((product) => (
-              <TableRow key={product.id}>
-                <TableBodyCol>
-                  <span className={styles.idBadge}>{product.id}</span>
-                </TableBodyCol>
+            <TableBody>
+              {mainProducts.slice(0, 5).map((product) => (
+                <TableRow key={product.id}>
 
-                <TableBodyCol>
-                  <span className={styles.productTitle} title={product.title}>
-                    {product.title}
-                  </span>
-                </TableBodyCol>
+                  <TableBodyCol>
+                    <div className={styles.centerCell}>
+                      <span className={styles.idBadge}>{product.id}</span>
+                    </div>
+                  </TableBodyCol>
 
-                <TableBodyCol>
-                  <span className={styles.productPrice}>
-                    ${product.price.toLocaleString()}
-                  </span>
-                </TableBodyCol>
 
-                <TableBodyCol>
-                  <span
-                    className={`${styles.statusBadge} ${
-                      product.publicationStatus === "public"
-                        ? styles.statusPublic
-                        : styles.statusPrivate
-                    }`}
-                  >
-                    {product.publicationStatus}
-                  </span>
-                </TableBodyCol>
+                  <TableBodyCol>
+                    <span className={styles.productTitle} title={product.title}>
+                      {product.title}
+                    </span>
+                  </TableBodyCol>
 
-                <TableBodyCol>
-                  <div className={styles.imagePlaceholder}>
-                    {product.image ? (
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        className={styles.productImg}
-                        loading="lazy"
+
+                  <TableBodyCol>
+                    <div className={styles.centerCell}>
+                      <span className={styles.productPrice}>
+                        ${Number(product.price).toLocaleString()}
+                      </span>
+                    </div>
+                  </TableBodyCol>
+
+
+                  <TableBodyCol>
+                    <div className={styles.centerCell}>
+                      <span
+                        className={`${styles.statusBadge} ${
+                          product.publicationStatus === "public"
+                            ? styles.statusPublic
+                            : styles.statusPrivate
+                        }`}
+                      >
+                        {product.publicationStatus}
+                      </span>
+                    </div>
+                  </TableBodyCol>
+
+                  <TableBodyCol>
+                    <div className={styles.centerCell}>
+                      <div className={styles.imagePlaceholder}>
+                        {product.image ? (
+                          <img
+                            src={product.image}
+                            alt={product.title}
+                            className={styles.productImg}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span>IMG</span>
+                        )}
+                      </div>
+                    </div>
+                  </TableBodyCol>
+
+
+                  <TableBodyCol>
+                    <div className={styles.editActionWrapper}>
+                      <RemoveProductBtn
+                        handler={() => removeProduct(product.id)}
+                        product={product}
                       />
-                    ) : (
-                      <span>IMG</span>
-                    )}
-                  </div>
-                </TableBodyCol>
-
-                <TableBodyCol>
-                  <div className={styles.editActionWrapper}>
-                    <RemoveProductBtn
-                      handler={() => removeProduct(product.id)}
-                      product={product}
-                    />
-                    <ChangePublicationBtn
-                      handler={() => changePublication(product.id)}
-                      product={product}
-                    />
-                  </div>
-                </TableBodyCol>
-              </TableRow>
-            ))}
-          </TableBody>
+                      <ChangePublicationBtn
+                        handler={() => changePublication(product.id)}
+                        product={product}
+                      />
+                    </div>
+                  </TableBodyCol>
+                </TableRow>
+              ))}
+            </TableBody>
+          </div>
         </div>
       </Table>
     </div>

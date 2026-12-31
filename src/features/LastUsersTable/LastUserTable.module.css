@@ -1,0 +1,172 @@
+.usersTableWrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.showAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 107, 0, 0.08);
+  color: #ff6b00;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.showAllBtn:hover {
+  border-color: #ff6b00;
+  background: rgba(255, 107, 0, 0.18);
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.35);
+  transform: translateX(2px);
+}
+
+.btnIcon {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.showAllBtn:hover .btnIcon {
+  transform: translateX(3px);
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 107, 0, 0.35) transparent;
+}
+
+.tableGrid {
+  /* ID | First Name | Last Name | Age | Role | Profile | Edit */
+  --table-columns: 70px minmax(0, 1fr) minmax(0, 1fr) 64px 120px 80px 90px;
+  --table-min-width: 0px;
+  --table-head-overflow: visible;
+
+  min-width: 760px;
+}
+
+.centerCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.idBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 107, 0, 0.12);
+  color: #ff8c33;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.userName {
+  min-width: 0;
+  overflow: hidden;
+  color: #f1f5f9;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userAge {
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.roleBadge {
+  --role-color: #38bdf8;
+  --role-rgb: 56, 189, 248;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border: 1px solid rgba(var(--role-rgb), 0.3);
+  border-radius: 20px;
+  background: rgba(var(--role-rgb), 0.12);
+  color: var(--role-color);
+  box-shadow: 0 0 10px rgba(var(--role-rgb), 0.15);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.roleBadge[data-role="admin" i] {
+  --role-color: #ff8c33;
+  --role-rgb: 255, 107, 0;
+}
+
+.roleBadge[data-role="employee" i] {
+  --role-color: #10b981;
+  --role-rgb: 16, 185, 129;
+}
+
+.roleBadge[data-role="support" i] {
+  --role-color: #fbbf24;
+  --role-rgb: 251, 191, 36;
+}
+
+.roleBadge[data-role="marketer" i] {
+  --role-color: #c084fc;
+  --role-rgb: 192, 132, 252;
+}
+
+.avatarFrame {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 107, 0, 0.08);
+  color: #ff944d;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.editBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

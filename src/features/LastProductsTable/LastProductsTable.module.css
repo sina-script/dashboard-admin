@@ -1,5 +1,6 @@
 .productsTableWrapper {
   width: 100%;
+  min-width: 0;
 }
 
 .showAllBtn {
@@ -15,6 +16,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
 .showAllBtn:hover {
@@ -33,10 +35,31 @@
   transform: translateX(3px);
 }
 
+
 .tableScroll {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 107, 0, 0.35) transparent;
+}
+
+
+.tableGrid {
+
+  --table-columns: 70px minmax(0, 2fr) 110px 120px 80px 110px;
+  --table-min-width: 0px;
+  --table-head-overflow: visible;
+
+  min-width: 780px;
+}
+
+.centerCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .idBadge {
@@ -61,7 +84,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
+  min-width: 0;
   display: block;
 }
 
@@ -71,6 +94,7 @@
   color: #ffffff;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .statusBadge {
@@ -83,6 +107,7 @@
   font-weight: 600;
   text-transform: capitalize;
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .statusPublic {
@@ -120,46 +145,10 @@
   object-fit: cover;
 }
 
-
 .editActionWrapper {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px; 
+  gap: 10px;
   width: 100%;
-}
-
-
-
-
-.editBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: rgba(255, 107, 0, 0.08);
-  border: 1px solid rgba(255, 107, 0, 0.28);
-  color: #ff944d;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.editBtn:hover {
-  background: rgba(255, 107, 0, 0.22);
-  border-color: #ff6b00;
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 107, 0, 0.45);
-  transform: translateY(-1px);
-}
-
-.editIcon {
-  font-size: 0.9rem;
-}
-
-.editText {
-  letter-spacing: 0.2px;
 }
